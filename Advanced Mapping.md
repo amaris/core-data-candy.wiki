@@ -64,7 +64,7 @@ extension UIColor: CodableConvertible {
         guard let components = cgColor.components, components.count >= 3 else {
             preconditionFailure("UIColor with invalid components")
         }
-        return CodableColor(red: red, green: green, blue: blue)
+        return CodableColor(Yred: red, green: green, blue: blue)
     }
 }
 ```
@@ -72,7 +72,7 @@ extension UIColor: CodableConvertible {
 You can finally set the color attribute as "BinaryData" and declare it.
 
 ```swift
-let avatar = Field(\.avatar, as: UIImage.self)
+let avatar = Field(\.avatar, as: UIColor.self)
 ```
 
 We find this approach especially useful when working with a remote API that will send JSON or any other data structures that `Codable` can work with. When that's the case, a `CodableConvertibleModel` can easily be reused when communicating with the API.
