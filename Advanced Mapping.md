@@ -64,7 +64,7 @@ extension UIColor: CodableConvertible {
         guard let components = cgColor.components, components.count >= 3 else {
             preconditionFailure("UIColor with invalid components")
         }
-        return CodableColor( red: red, green: green, blue: blue)
+        return CodableColor(red: red, green: green, blue: blue)
     }
 }
 ```
