@@ -1,0 +1,83 @@
+# Advanced mapping
+
+## Default values
+
+It's possible to declare default values that should be used if the stored value is `nil`. Doing so transform the output type as non optional.
+
+```swift
+let name = Field(\.name, default: "John") // output: String
+let avatar = Field(\.avatar, as: UIImage, default: .placeholder) // output: UIImage
+```
+
+## Unique field
+
+This declaration ensures the unicity of the entity attribute in the entity table. Each time an `assign(:to:)` function is called, a fetch will be performed to make sure the value is not already used.
+
+```swift
+let name = UniqueField(\.name)
+```
+
+## Codable
+
+You can specify a `Codable` object when storing an attribute as "Binary Data". To do so, set the value type of the attribute as "Binary Data", then declare the type with the field. The library will automatically try to encode and decode the value to store it as binary data.
+
+```swift
+struct Controller: Codable {
+    var color: String
+    var accuracy: Double
+}
+//...
+let field = Field(\.controller, as: Controller.self)
+```
+
+### `CodableConvertible`
+
+Some `Foundation` classes are hardly made  `Codable`, like the `NSObject` subclasses. If it's possible to store them as `Transformable` and to specify a transformer name in the model editor or even to write one, the library offers another way to do so. Which we think is clearer and easier to use.
+
+If no customisations is needed on the way the `NSObject` is stored, you can simply declare the conformance of the `NSObject` to `CodableConvertible`. For instance with a `UIColor`.
+
+```swift
+extension UIColor: CodableConvertible {}
+// ...
+let avatar = Field(\.avatar, as: UIImage.self)
+```
+
+#### Custom `CodableConvertible`
+
+If needed, it's possible to specify how to store the `NSObject`. For example to store a `UIColor`, you first have to declare an object that will act as the `Codable` version of the `NSObject`:
+
+```swift
+struct CodableColor: CodableConvertibleModel {
+    var red: CGFloat
+    var green: CGFloat
+    var blue: CGFloat
+    
+    public var converted: UIColor { UIColor(red: red, green: green, blue: blue) }
+}   
+```
+
+Then you can wire up with the `NSObject`:
+
+```swift
+extension UIColor: CodableConvertible {
+
+    public var codableModel: CodableColor {
+        guard let components = cgColor.components, components.count >= 3 else {
+            preconditionFailure("UIColor with invalid components")
+        }
+        return CodableColor( red: red, green: green, blue: blue)
+    }
+}
+```
+
+Then, you can set the color attribute as "BinaryData" and declare it.
+
+```swift
+let avatar = Field(\.avatar, as: UIImage.self)
+```
+
+We find this approach especially useful when working with a remote API that will send JSON or any other data structures that `Codable` can work with. When that's the case, a `CodableConvertibleModel` can easily be reused when communicating with the API.
+
+### ⚠️ Coding error
+
+If an error is encountered when encoding or decoding, a `preconditionFailure` will be used to terminate immediately. This is an implementation design choice. We consider than storing a value which cannot be converted to a desired type should be resolved in the development stage, and is not relevant for the end-user.
