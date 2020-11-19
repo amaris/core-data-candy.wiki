@@ -21,15 +21,27 @@ And their associated `DatabaseModel`s
 
 ```swift
 extension PlayerEntity: DatabaseEntity {}
+extension GameEntity: DatabaseEntity {}
 
 struct Player: DatabaseModel {
-   
+    let name = Field(\.name)
+    let score = Field(\.score)
+    let avatar = UIImage(\.avatar, as: UIImage.self)
+    
+    let games = Children(\.games, as: Game)
+    // ... 
+}
+
+struct Game: DatabaseModel {
+    let duration = Field(\.duration)
+    let player = Parent(\.player, as: Player)
+    // ... 
+}
 ```
 
 ### Current value
 
 To read a current value in the database model, you can call its `current(:)` function. This allows to read a field, a parent value or a child value when exposed by the related model. 
-Given the following `Game` entity, Here are some examples.
 
 ```swift
 let player: Player
@@ -57,6 +69,10 @@ func setupSubscriptions() {
         .store(in: &subscriptions)
         
     player.publisher(for: \.avatar)
+        .assign(to: avatarView.image, on: self)
+        .store(in: &subscriptions)
+        
+    player.publisher(for: \.games, sortedBy: .ascending(\.duration))
         .assign(to: avatarView.image, on: self)
         .store(in: &subscriptions)
 }
