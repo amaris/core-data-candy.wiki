@@ -15,7 +15,7 @@ This declaration ensures the unicity of the entity attribute in the entity table
 let name = UniqueField(\.name)
 ```
 
-## Codable
+## `Codable` with "Binary Data"
 
 You can specify a `Codable` object when storing an attribute as "Binary Data". To do so, set the value type of the attribute as "Binary Data", then declare the type with the field. The library will automatically try to encode and decode the value to store it as binary data.
 
@@ -28,10 +28,11 @@ struct Controller: Codable {
 let field = Field(\.controller, as: Controller.self)
 ```
 
-### `CodableConvertible`
+### `CodableConvertible` with "Binary Data"
 
 Some `Foundation` classes are hardly made  `Codable`, like the `NSObject` subclasses. If it's possible to store them as `Transformable` and to specify a transformer name in the model editor or even to write one, the library offers another way to do so. Which we think is clearer and easier to use.
 
+As for `Codable` object, the attribute has to be set to "Binary Data". Then, it's needed to make the `NSObject` conform to `CodableConvertible`.
 If no customisations is needed on the way the `NSObject` is stored, you can simply declare the conformance of the `NSObject` to `CodableConvertible`. For instance with a `UIColor`.
 
 ```swift
@@ -68,7 +69,7 @@ extension UIColor: CodableConvertible {
 }
 ```
 
-Then, you can set the color attribute as "BinaryData" and declare it.
+You can finally set the color attribute as "BinaryData" and declare it.
 
 ```swift
 let avatar = Field(\.avatar, as: UIImage.self)
