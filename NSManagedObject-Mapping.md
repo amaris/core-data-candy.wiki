@@ -96,7 +96,7 @@ To map a relationship between two entities, you can use:
 - `Children` to map a **1:N** relationship (from the parent point of view)
 - `OrderedChildren` to map an ordered **1:N** relationship (from the parent point of view)
 - `Parent` to map a **N:1** relationship (from the child point of view)
-- `Sibling` to map a **1:1** relationship (from the child point of view)
+- `Sibling` to map a **1:1** relationship
 
 For example, if the player entity has a **1:N** relationship with a `GameEntity` entity mapped with a `Game` model, you can declare 
 
@@ -113,8 +113,6 @@ player.publisher(for: \.games, sortedBy: .ascending(\.date), .descending(\.durat
 let game = Game(...)
 try player.add(game, to: \.games)
 ```
-
-Also, as the context saving can throw, you have the handle this `CoreDataCandyError.unableToSaveContext` error if you want to perform a relevant action.
 
 ## NSFetchedResultsController
 
