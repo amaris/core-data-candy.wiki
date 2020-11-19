@@ -9,7 +9,7 @@ let name = Field(\.name, validations: .hasPrefix("Do"))
 let name = Field(\.name, validations: .hasPrefix("Do"), .contains("remi"))
 
 // score: Double
-let score = Field(\.score, validations: .range(100...1000))
+let score = Field(\.score, validations: .isIn(100...1000))
 ```
 
 Other validations will be added in the future. Meanwhile, you can add your own validation, for example, to make sure a numeric value is greater than a given threshold:
