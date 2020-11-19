@@ -28,13 +28,13 @@ struct Player: DatabaseModel {
     let score = Field(\.score)
     let avatar = UIImage(\.avatar, as: UIImage.self)
     
-    let games = Children(\.games, as: Game)
+    let games = Children(\.games, as: Game.self)
     // ... 
 }
 
 struct Game: DatabaseModel {
     let duration = Field(\.duration)
-    let player = Parent(\.player, as: Player)
+    let player = Parent(\.player, as: Player.self)
     // ... 
 }
 ```
