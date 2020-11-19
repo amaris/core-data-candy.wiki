@@ -4,4 +4,4 @@ CoreDataCady offers two main services:
 
 The first section addresses the mapping and explains in details how it's possible to declare the fields or relationship of an entity, with additional services like validation, conversion, publishers...
 
-The second section gives examples and provides details on the fetching function that you can use.
+The second section gives examples and provides details on the fetching functions that you can use.
