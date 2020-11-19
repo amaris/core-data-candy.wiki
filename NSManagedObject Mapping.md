@@ -1,10 +1,6 @@
-# Mapping
+## Reading
 
-## Core Data entity mapping
-
-### Reading
-
-#### Current value
+### Current value
 
 To read a current value in the database model, you can call its `current(:)` function. This allows to read a field, a parent value or a child value when exposed by the related model. 
 Given the following `Game` entity, Here are some examples.
@@ -33,7 +29,7 @@ game.current(\.player, \.name) // String?
 game.current(\.score) // Double
 ```
 
-#### Published value
+### Published value
 
 You can also subscribe to a value rather than reading it.
 
@@ -51,7 +47,7 @@ func setupSubscriptions() {
 }
 ```
 
-### Writing
+## Writing
 To set the `Player` value, you can either use the `assign(:to:)` function or the publisher `assign(to:on:)` when using a publisher that emits the value to assign. 
 
 ```swift
@@ -62,7 +58,7 @@ Just(newName)
     .store(in: &subscriptions)
 ```
 
-#### Validating
+## Validating
 
 Before assigning a value, you can validate it with the `validate(:for:)` function or the publisher `tryValidate(for:on)`.
 
@@ -92,9 +88,9 @@ Just(newName)
         
 ```
 
-You can learn more about the validation in the [Validation section]().
+You can learn more about the validation in the [Validation section](https://github.com/amaris/core-data-candy/wiki/validation).
 
-### Relationships
+## Relationships
 
 To map a relationship between two entities, you can use:
 - `Children` to map a **1:N** relationship (from the parent point of view)
@@ -120,7 +116,7 @@ try player.add(game, to: \.games)
 
 Also, as the context saving can throw, you have the handle this `CoreDataCandyError.unableToSaveContext` error if you want to perform a relevant action.
 
-### NSFetchedResultsController
+## NSFetchedResultsController
 
 Once a `DatabaseModel` is declared to map an entity, you can subscribe to its fetched results updates with the static `updatePublisher(sortingBy:)` function. The subscription will hold a `NSFetchedResultsController` and the emitted values will be an array of `DatabaseModel`.
 

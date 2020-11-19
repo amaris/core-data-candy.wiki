@@ -1,5 +1,3 @@
-# Advanced mapping
-
 ## Default values
 
 It's possible to declare default values that should be used if the stored value is `nil`. Doing so transform the output type as non optional.

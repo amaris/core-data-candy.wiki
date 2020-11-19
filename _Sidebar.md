@@ -1,4 +1,4 @@
-## [[core-data-candy|Home]]
+## [[CoreDataCandy|Home]]
 
 **Mapping**
 
