@@ -4,8 +4,8 @@
 
 - [[NSManagedObject mapping|NSManagedObject-mapping]]
 - [[Advanced mapping|advanced-mapping]]
-- [[Validation|validation]]
+- [[Validation|Validation]]
 
 **Fetching**
 
-- [[Fetch|fetchable]]
+- [[Fetch|Fetchable]]
