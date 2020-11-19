@@ -28,7 +28,7 @@ struct Controller: Codable {
 let field = Field(\.controller, as: Controller.self)
 ```
 
-### `CodableConvertible` with "Binary Data"
+## `CodableConvertible` with "Binary Data"
 
 Some `Foundation` classes are hardly made  `Codable`, like the `NSObject` subclasses. If it's possible to store them as `Transformable` and to specify a transformer name in the model editor or even to write one, the library offers another way to do so. Which we think is clearer and easier to use.
 
@@ -41,7 +41,7 @@ extension UIColor: CodableConvertible {}
 let avatar = Field(\.avatar, as: UIImage.self)
 ```
 
-#### Custom `CodableConvertible`
+### Custom `CodableConvertible`
 
 If needed, it's possible to specify how to store the `NSObject`. For example to store a `UIColor`, you first have to declare an object that will act as the `Codable` version of the `NSObject`:
 
@@ -77,6 +77,6 @@ let avatar = Field(\.avatar, as: UIImage.self)
 
 We find this approach especially useful when working with a remote API that will send JSON or any other data structures that `Codable` can work with. When that's the case, a `CodableConvertibleModel` can easily be reused when communicating with the API.
 
-### ⚠️ Coding error
+## ⚠️ Coding error
 
 If an error is encountered when encoding or decoding, a `preconditionFailure` will be used to terminate immediately. This is an implementation design choice. We consider than storing a value which cannot be converted to a desired type should be resolved in the development stage, and is not relevant for the end-user.
