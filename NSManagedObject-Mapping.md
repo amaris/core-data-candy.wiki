@@ -1,12 +1,13 @@
 ## Reading
 
-### Current value
-
-To read a current value in the database model, you can call its `current(:)` function. This allows to read a field, a parent value or a child value when exposed by the related model. 
-Given the following `Game` entity, Here are some examples.
+To provide relevant examples, here are two entities to work with
 
 ```swift
 class PlayerEntity: NSManagedObject {
+    @NSManaged var name: String?
+    @NSManaged var score: Int32
+    @NSManaged var avatar: Data?
+
     @NSManaged var games: NSSet?
 }
 
@@ -15,6 +16,20 @@ class GameEntity: NSManagedObject {
     @NSManaged var player: PlayerEntity?
 }
 ```
+
+And their associated `DatabaseModel`s
+
+```swift
+extension PlayerEntity: DatabaseEntity {}
+
+struct Player: DatabaseModel {
+   
+```
+
+### Current value
+
+To read a current value in the database model, you can call its `current(:)` function. This allows to read a field, a parent value or a child value when exposed by the related model. 
+Given the following `Game` entity, Here are some examples.
 
 ```swift
 let player: Player
