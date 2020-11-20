@@ -16,7 +16,7 @@ let name = UniqueField(\.name)
 ```
 ## `RawRepresentable`
 
-It's possible to store an enum with its raw type in Core Data. The requirement is to have the `RawValue` to be storable in Core Data: `Int16`, `Int32`, `Int64`, `String`. To use this feature, you can declare you attribute with the raw type of the enum and then simply declare te field.
+It's possible to store an enum with its raw type in Core Data. The requirement is to have the `RawValue` to be storable in Core Data: `Int16`, `Int32`, `Int64`, `String`. To use this feature, the entity attribute has to be declared with the raw type of the enum.
 
 ```swift
 enum ModelType: String {
