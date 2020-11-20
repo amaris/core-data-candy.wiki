@@ -81,12 +81,12 @@ Pass one or several sorts when fetching.
 Player.request()
     .all()
     .where(\.age >= 20)
-    .sorted(by: .ascending, \.score)
+    .sorted(by: .ascending(\.score))
 
 Player.request
     .all()
     .where(\.name, isIn: ["Zerator", "Mister MV", "Maghla"])
-    .sorted(by: .descending, \.age).then(by: .ascending, \.name)
+    .sorted(by: .descending(\.age), .ascending(\.name))
 ```
 
 ## Additional settings
@@ -96,7 +96,7 @@ Because you might want to set additional properties of the request, you can use 
 Player.request()
     .all()
     .where(\.age >= 20)
-    .sorted(by: .ascending, \.score)
+    .sorted(by: .ascending(\.score))
     .setting(\.returnsDistinctResults, to: true)
 ```
 
