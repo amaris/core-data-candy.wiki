@@ -14,6 +14,21 @@ This declaration ensures the unicity of the entity attribute in the entity table
 ```swift
 let name = UniqueField(\.name)
 ```
+## `RawRepresentable`
+
+It's possible to store an enum with its raw type in Core Data. The requirement is to have the `RawValue` to be storable in Core Data: `Int16`, `Int32`, `Int64`, `String`. To use this feature, you can declare you attribute with the raw type of the enum and then simply declare te field.
+
+```swift
+enum ModelType: String {
+    case duck, dog
+}
+// ...
+@NSManaged var type: String?
+// ...
+let type = Field(\.type, as: ModelType.self)
+```
+
+It might be possible in a [future release](https://github.com/amaris/core-data-candy/issues/15) to fetch the entity or model on this field in a nice way.
 
 ## `Codable` with "Binary Data"
 
