@@ -1,4 +1,4 @@
-The only requirement to use those fetch functions is to declare the conformance of your Core Data entity to `FetchableEntity`:
+The only requirement to use those fetch functions is to declare the conformance of your Core Data entity to `DatabaseEntity `:
 
 ```swift
 extension PlayerEntity: DatabaseEntity {}
