@@ -1,7 +1,7 @@
 The only requirement to use those fetch functions is to declare the conformance of your Core Data entity to `FetchableEntity`:
 
 ```swift
-extension PlayerEntity: FetchableEntity {}
+extension PlayerEntity: DatabaseEntity {}
 ```
 
 ## Provide the context
