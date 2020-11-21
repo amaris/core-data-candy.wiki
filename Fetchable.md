@@ -90,7 +90,7 @@ Player.request
 ```
 
 ## Additional settings
-Because you might want to set additional properties of the request, you can use the. `setting(:to:)` function. Also, we think it's a simpler solution rather than writing a function for each property of the request.
+Because you might want to set additional properties of the request, you can use the `setting(:to:)` function. Also, we think it's a simpler solution rather than writing a function for each property of the request.
 
 ```swift
 Player.request()
@@ -105,7 +105,7 @@ Player.request()
 
 ### Field predicate
 #### Comparison predicates
-`==`, `<`,`<=`, `>`, `>=`
+`==`, `!=`, `<`,`<=`, `>`, `>=`
 
 #### Specific operator predicates
 ##### Equatable
