@@ -4,7 +4,7 @@ It's possible to declare default values that should be used if the stored value 
 
 ```swift
 let name = Field(\.name, default: "John") // output: String
-let avatar = Field(\.avatar, as: UIImage, default: .placeholder) // output: UIImage
+let avatar = Field(\.avatar, as: UIImage.self, default: .placeholder) // output: UIImage
 ```
 
 ## Unique field
@@ -79,7 +79,7 @@ extension UIColor: CodableConvertible {
         guard let components = cgColor.components, components.count >= 3 else {
             preconditionFailure("UIColor with invalid components")
         }
-        return CodableColor(Yred: red, green: green, blue: blue)
+        return CodableColor(red: red, green: green, blue: blue)
     }
 }
 ```
