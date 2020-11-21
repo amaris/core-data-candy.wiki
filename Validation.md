@@ -1,4 +1,4 @@
-When declaring a field, you can add one or more validations on the received value. All the validations will be evaluated when trying to assign using `assign(:to:)`, and an error will be thrown if the value is not validated.
+When declaring a field, you can add one or more validations on the received value. All the validations will be evaluated when calling `validate()` or `validateAndAssign()`, and an error will be thrown if the value is not validated.
 
 To use a validation, you can simply declare it. A validation is available when it makes sense for the value type (.e.g. `isEmail` is only for String values).
 
