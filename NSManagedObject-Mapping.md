@@ -62,8 +62,12 @@ The library offers `map` functions using those `current` functions.
 
 ```swift
 var players: [Players]
+
+// Fields
 players.mapCurrent(\.name) // [String?]
 players.compactMapCurrent(\.name) // [String]
+
+// Children
 players.flatMapCurrent(\.games) // [Games]
 ```
 
