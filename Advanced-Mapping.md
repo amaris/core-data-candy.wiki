@@ -30,6 +30,15 @@ let type = Field(\.type, as: ModelType.self)
 
 It might be possible in a [future release](https://github.com/amaris/core-data-candy/issues/15) to fetch the entity or model on this field in a nice way.
 
+### Fallback
+
+If the stored raw type cannot be converted to the `RawRepresentable` type, it's possible to declare a **fallback value**. If not such value is specified and the stored value is erroneous, the program will exit with a **preconditionFailure**.
+
+```swift
+let type = Field(\.type, as: ModelType.self, fallback: .dog)
+```
+
+
 ## `Codable` with "Binary Data"
 
 You can specify a `Codable` object when storing an attribute as "Binary Data". To do so, set the value type of the attribute as "Binary Data", then declare the type with the field. The library will automatically try to encode and decode the value to store it as binary data.
@@ -53,7 +62,7 @@ If no customisations is needed on the way the `NSObject` is stored, you can simp
 ```swift
 extension UIColor: CodableConvertible {}
 // ...
-let avatar = Field(\.avatar, as: UIImage.self)
+let color = Field(\.color, as: UIColor.self)
 ```
 
 ### Custom `CodableConvertible`
@@ -87,11 +96,19 @@ extension UIColor: CodableConvertible {
 You can finally set the color attribute as "BinaryData" and declare it.
 
 ```swift
-let avatar = Field(\.avatar, as: UIColor.self)
+let color = Field(\.color, as: UIColor.self)
 ```
 
 We find this approach especially useful when working with a remote API that will send JSON or any other data structures that `Codable` can work with. When that's the case, a `CodableConvertibleModel` can easily be reused when communicating with the API.
 
-## ⚠️ Coding error
+## Fallback
 
-If an error is encountered when encoding or decoding, a `preconditionFailure` will be used to terminate immediately. This is an implementation design choice. We consider than storing a value which cannot be converted to a desired type should be resolved in the development stage, and is not relevant for the end-user.
+Similarly to the `RawRepresentable` fields, it's possible to specify a **fallback value** to use in case of the conversion from the raw value to the `RawRepresentable` type fails. If no such value is specified, the program will exit with a **preconditionFailure**.
+
+
+```swift
+let avatar = Field(\.avatar, as: UIImage.self, fallback: .avatarPlaceholder)
+let color = Field(\.color, as: UIColor.self, fallback: .green)
+```
+
+Exiting with a preconditionFailure  is an implementation design choice. We consider than storing a value which cannot be converted to a desired type should be resolved in the development stage, and is not relevant for the end-user.

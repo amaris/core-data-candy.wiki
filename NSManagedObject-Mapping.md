@@ -52,8 +52,19 @@ player.current(\.score) // Double
 player.current(\.avatar) // UIImage?
 player.current(\.games) // [Game]
 
+game.current(\.player) // Player?
 game.current(\.player, \.name) // String?
-game.current(\.score) // Double
+```
+
+#### Map current functions
+
+The library offers `map` functions using those `current` functions.
+
+```swift
+var players: [Players]
+players.mapCurrent(\.name) // [String?]
+players.compactMapCurrent(\.name) // [String]
+players.flatMapCurrent(\.games) // [Games]
 ```
 
 ### Published value
