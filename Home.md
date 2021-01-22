@@ -1,5 +1,5 @@
 ***
-Wiki valid for version `0.2.0`
+Wiki valid for version `0.3.0`
 ***
 
 CoreDataCady offers two main services:
