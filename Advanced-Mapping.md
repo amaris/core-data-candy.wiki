@@ -112,3 +112,39 @@ let color = Field(\.color, as: UIColor.self, fallback: .green)
 ```
 
 Exiting with a preconditionFailure  is an implementation design choice. We consider than storing a value which cannot be converted to a desired type should be resolved in the development stage, and is not relevant for the end-user.
+
+## Subscribing to conversion errors
+When the conversion of a field can go wrong - for instance a `RawRepresentable` or `Codable` conversion - it's possible to subscribe to an error publisher to take relevant actions. This will not prevent a precondition failure if no fallback value is provided, but let you know if the conversion went wrong. Thus, it could be really useful when using fallback values.
+All the the fields have a `conversionErrorPublisher: AnyPublisher<ConversionError, Never>` that you can can subscribe to to be notified when the conversion for this field has failed.
+
+For example, to subscribe to the color field from above:
+
+```swift
+color.conversionErrorPublisher
+    .sink { print("Conversion error of \($0.attributeLabel): \($0.errorDescription ?? "No description")")
+    .store(in: &subscriptions)
+```
+It's possible to print all the conversion error for the fields. To do so, it's simpler to declare a new protocol with only the conversion error publisher requirement and use it with reflection (to cast without dealing with an `associatedType`)
+
+```swift
+protocol ConversionErrorObservableField {
+    var conversionErrorPublisher: AnyPublisher<ConversionError, Never> { get }
+}
+
+extension FieldInterface: ConversionErrorObservableField {}
+extension UniqueFieldInterface: ConversionErrorObservableField {}
+```
+Then
+
+```swift
+func setupConversionErrorSubscriptions() {
+    Mirror(reflecting: self).children
+        .compactMap { $0.value as? ConversionErrorObservableField }
+        .forEach { observableField in
+            observableField
+                .conversionErrorPublisher
+                .sink { print("Conversion error of \($0.attributeLabel): \($0.errorDescription ?? "No description")") }
+                .store(in: &subscriptions)
+        }
+}
+```
